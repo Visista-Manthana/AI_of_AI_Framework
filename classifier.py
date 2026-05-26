@@ -29,8 +29,8 @@ class EnsembleClassifier:
         self.boost.fit(X, y)
 
     def predict_probability(self, X):
-        p1 = self.logreg.predict_probability(X)[:, 1]
-        p2 = self.boost.predict_probability(X)[:, 1]
+        p1 = self.logreg.predict_proba(X)[:, 1]
+        p2 = self.boost.predict_proba(X)[:, 1]
 
         return (p1 + p2) / 2
         #To take equal probability weights 

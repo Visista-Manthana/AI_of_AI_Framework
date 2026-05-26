@@ -11,7 +11,7 @@ class RuleEngine:
      #Creating function 
 
      def __init__(self):
-          self.pattenrs = [
+          self.patterns = [
 
          r"\b\d{3}-\d{2}-\d{4}\b",   #SSN
          r"784-\d{4}-\d{7}-\d{1}",   #EMIRATES ID

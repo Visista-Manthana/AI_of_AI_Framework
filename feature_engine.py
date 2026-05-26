@@ -30,23 +30,14 @@ class FeatureEngine:
     #You are going to extract 
 
     def extract(self, texts):
-        #Creating empty list features
-
         features = []
-
-        #Iterating through it 
         for text in texts:
-            #Score 
+            if not text or not isinstance(text, str):
+                features.append([0])
+                continue
             score = 0
-
-            #In each text, iterating through each pattern
             for p in self.patterns:
-
-                #If any search will result, score will be 1 otherwise 0 
                 if re.search(p, text, re.IGNORECASE):
                     score += 1
-
-            #Appending 
             features.append([score])
-
         return np.array(features)

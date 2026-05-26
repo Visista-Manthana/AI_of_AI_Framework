@@ -36,7 +36,7 @@ class QwenEmbedding:
 
 
     #Now since you are using embedding, you will have some pooling layer 
-    def __pool(self, hidden, mask):
+    def _pool(self, hidden, mask):
         lengths = mask.sum(dim = 1) - 1
         return hidden[torch.arange(len(lengths)), lengths]
 
@@ -63,7 +63,7 @@ class QwenEmbedding:
 
             with torch.no_grad():
                 output = self.model(**tokens)
-                emb = self.pool(output.last_hidden_state, tokens["attention_mask"])
+                emb = self._pool(output.last_hidden_state, tokens["attention_mask"])
                 emb = torch.nn.functional.normalize(emb, p=2, dim=1)
             embeddings.append(emb.cpu().numpy())
             
